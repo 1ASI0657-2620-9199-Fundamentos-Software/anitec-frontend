@@ -117,6 +117,8 @@
     "editTitle": "Edit animal",
     "newTitle": "Register animal",
     "formSubtitle": "Complete the basic record to identify the animal inside its farm or herd.",
+    "planLimit": "Your {plan} plan allows up to {max} animals and you already have {current}. To register more, choose a bigger plan.",
+    "upgradePlan": "See plans",
     "tag": "Code",
     "name": "Name",
     "species": "Animal type",
