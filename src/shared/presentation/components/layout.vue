@@ -59,6 +59,7 @@ const rancherItems = [
     icon: "pi pi-user-plus",
   },
   { label: "option.alerts", to: "/alerts", icon: "pi pi-bell" },
+  { label: "option.audit", to: "/audit", icon: "pi pi-history" },
   { label: "option.herds", to: "/livestock/herds", icon: "pi pi-map-marker" },
   { label: "option.corrals", to: "/livestock/corrals", icon: "pi pi-stop" },
   { label: "option.animals", to: "/livestock/animals", icon: "pi pi-id-card" },

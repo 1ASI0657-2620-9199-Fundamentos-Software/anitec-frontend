@@ -20,7 +20,8 @@
     "patients": "Patients",
     "requests": "Invitations",
     "about": "About",
-    "alerts": "Alerts"
+    "alerts": "Alerts",
+    "audit": "Audit"
   },
   "home": {
     "title": "Operations dashboard",
@@ -474,6 +475,54 @@
       "conflict": "The alert changed state. Refresh the list.",
       "invalid": "Check the reason and the days (1 to 30).",
       "unknown": "The operation could not be completed."
+    }
+  },
+  "audit": {
+    "chip": "Traceability",
+    "title": "Audit",
+    "subtitle": "Who created, changed or deleted sensitive information of your farms, animals, health records, finances and devices. The log is read-only: nobody can change or remove it.",
+    "filterAction": "Operation",
+    "allActions": "All operations",
+    "when": "Date",
+    "who": "Who",
+    "what": "Operation",
+    "resource": "Resource",
+    "result": "Result",
+    "requestId": "Request id",
+    "empty": "No operations have been recorded yet.",
+    "actions": {
+      "RequestVeterinarianAccess": "A veterinarian asked for access",
+      "ApproveVeterinarianAccess": "Veterinarian access approved",
+      "RejectVeterinarianAccess": "Veterinarian access rejected or revoked",
+      "RemoveVeterinarianClient": "A veterinarian removed a client",
+      "DeleteHerd": "Farm deleted",
+      "DeleteAnimal": "Animal deleted",
+      "DeleteAnimals": "Several animals deleted",
+      "CreateHealthEvent": "Health event recorded",
+      "UpdateHealthEvent": "Health event changed",
+      "DeleteHealthEvent": "Health event deleted",
+      "DeleteFinancialRecord": "Financial record deleted",
+      "DeleteDevice": "Device deleted",
+      "IssueDeviceApiKey": "Device key issued"
+    },
+    "entities": {
+      "VeterinarianClient": "Veterinarian relationship",
+      "Herd": "Farm",
+      "Animal": "Animal",
+      "HealthEvent": "Health event",
+      "FinancialRecord": "Financial record",
+      "Device": "Device"
+    },
+    "roles": {
+      "Rancher": "Rancher",
+      "Veterinarian": "Veterinarian"
+    },
+    "results": {
+      "Success": "Success"
+    },
+    "errors": {
+      "network": "Could not reach the server. Try again.",
+      "unknown": "The audit log could not be loaded."
     }
   }
 }

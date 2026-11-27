@@ -20,7 +20,8 @@
     "patients": "Pacientes",
     "requests": "Invitaciones",
     "about": "Acerca de",
-    "alerts": "Alertas"
+    "alerts": "Alertas",
+    "audit": "Auditoria"
   },
   "home": {
     "title": "Panel operativo",
@@ -474,6 +475,54 @@
       "conflict": "La alerta ya cambio de estado. Actualiza la lista.",
       "invalid": "Revisa el motivo y los dias (1 a 30).",
       "unknown": "No se pudo completar la operacion."
+    }
+  },
+  "audit": {
+    "chip": "Trazabilidad",
+    "title": "Auditoria",
+    "subtitle": "Quien creo, modifico o elimino informacion sensible de tus fincas, animales, sanidad, finanzas y dispositivos. El registro es de solo lectura: nadie puede cambiarlo ni borrarlo.",
+    "filterAction": "Operacion",
+    "allActions": "Todas las operaciones",
+    "when": "Fecha",
+    "who": "Quien",
+    "what": "Operacion",
+    "resource": "Recurso",
+    "result": "Resultado",
+    "requestId": "Id de solicitud",
+    "empty": "Todavia no hay operaciones registradas.",
+    "actions": {
+      "RequestVeterinarianAccess": "Un veterinario pidio acceso",
+      "ApproveVeterinarianAccess": "Acceso de veterinario aprobado",
+      "RejectVeterinarianAccess": "Acceso de veterinario rechazado o revocado",
+      "RemoveVeterinarianClient": "Un veterinario quito a un cliente",
+      "DeleteHerd": "Finca eliminada",
+      "DeleteAnimal": "Animal eliminado",
+      "DeleteAnimals": "Varios animales eliminados",
+      "CreateHealthEvent": "Evento sanitario registrado",
+      "UpdateHealthEvent": "Evento sanitario modificado",
+      "DeleteHealthEvent": "Evento sanitario eliminado",
+      "DeleteFinancialRecord": "Movimiento financiero eliminado",
+      "DeleteDevice": "Dispositivo eliminado",
+      "IssueDeviceApiKey": "Clave de dispositivo emitida"
+    },
+    "entities": {
+      "VeterinarianClient": "Relacion con veterinario",
+      "Herd": "Finca",
+      "Animal": "Animal",
+      "HealthEvent": "Evento sanitario",
+      "FinancialRecord": "Movimiento financiero",
+      "Device": "Dispositivo"
+    },
+    "roles": {
+      "Rancher": "Ganadero",
+      "Veterinarian": "Veterinario"
+    },
+    "results": {
+      "Success": "Correcto"
+    },
+    "errors": {
+      "network": "No se pudo conectar con el servidor. Intenta de nuevo.",
+      "unknown": "No se pudo cargar la auditoria."
     }
   }
 }
