@@ -117,6 +117,8 @@
     "editTitle": "Editar animal",
     "newTitle": "Registrar animal",
     "formSubtitle": "Completa la ficha basica para identificar al animal dentro de su finca o hato.",
+    "planLimit": "Tu plan {plan} permite hasta {max} animales y ya tienes {current}. Para registrar mas, elige un plan mayor.",
+    "upgradePlan": "Ver planes",
     "tag": "Codigo",
     "name": "Nombre",
     "species": "Animal",

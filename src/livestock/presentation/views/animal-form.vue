@@ -253,11 +253,21 @@ const formTitle = computed(() => {
   return t("animals.newTitle");
 });
 
+/** The backend answers 409 with this code when the animals would pass the limit of the plan that was paid for. */
+const planLimitError = computed(() => {
+  const error = store.errors.find((item) => item?.response?.data?.code === "PLAN_LIMIT_REACHED");
+  return error?.response?.data ?? null;
+});
+
 const formErrorMessages = computed(() => {
   const messages = [];
   store.errors.forEach((error) => {
     const data = error?.response?.data;
-    if (Array.isArray(data?.errors) && data.errors.length) {
+    if (data?.code === "PLAN_LIMIT_REACHED") {
+      messages.push(
+        t("animals.planLimit", { plan: data.planName, max: data.maxAnimals, current: data.currentAnimals }),
+      );
+    } else if (Array.isArray(data?.errors) && data.errors.length) {
       messages.push(...data.errors);
     } else if (data?.message) {
       messages.push(data.message);
@@ -506,6 +516,9 @@ const formErrorMessages = computed(() => {
           {{ message }}
         </li>
       </ul>
+      <router-link v-if="planLimitError" to="/subscriptions" class="plan-limit-link">
+        {{ t("animals.upgradePlan") }}
+      </router-link>
     </div>
     <div class="form-actions friendly-actions full">
       <pv-button :label="t('common.save')" icon="pi pi-save" type="submit" />
