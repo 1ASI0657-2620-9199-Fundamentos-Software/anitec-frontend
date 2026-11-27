@@ -19,7 +19,8 @@
     "clients": "Clientes",
     "patients": "Pacientes",
     "requests": "Invitaciones",
-    "about": "Acerca de"
+    "about": "Acerca de",
+    "alerts": "Alertas"
   },
   "home": {
     "title": "Panel operativo",
@@ -427,5 +428,52 @@
     "title": "Pagina no encontrada",
     "content": "La ruta {unavailable-route} no esta disponible.",
     "go-home": "Ir al inicio"
+  },
+  "alerts": {
+    "chip": "Vencimientos",
+    "title": "Alertas",
+    "subtitle": "Seguimientos sanitarios y actividades cuya fecha llego y nadie confirmo. Una alerta vencida sigue aqui hasta que la confirmes, la pospongas con un motivo o la cierres.",
+    "filter": {
+      "Pending": "Pendientes",
+      "Snoozed": "Pospuestas",
+      "Confirmed": "Confirmadas",
+      "Closed": "Cerradas",
+      "all": "Todas"
+    },
+    "status": {
+      "Pending": "Pendiente",
+      "Snoozed": "Pospuesta",
+      "Confirmed": "Confirmada",
+      "Closed": "Cerrada"
+    },
+    "source": {
+      "HealthEvent": "Seguimiento sanitario",
+      "FarmActivity": "Actividad"
+    },
+    "overdue": "Vencida",
+    "dueOn": "Vence el {date}",
+    "animal": "Animal #{id}",
+    "reason": "Motivo: {reason}",
+    "resolvedOn": "Atendida el {date}",
+    "emailSent": "Aviso enviado por correo",
+    "confirm": "Confirmar",
+    "snooze": "Posponer",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "snoozeTitle": "Posponer alerta",
+    "snoozeReason": "Motivo (obligatorio)",
+    "snoozeDays": "Dias (1 a 30)",
+    "closeTitle": "Cerrar alerta",
+    "closeHint": "Cierra la alerta sin confirmar la atencion, por ejemplo si el animal ya no esta en el hato.",
+    "closeReason": "Motivo (opcional)",
+    "empty": "No hay alertas en esta lista.",
+    "pendingCount": "{count} alertas pendientes",
+    "errors": {
+      "network": "No se pudo conectar con el servidor. Intenta de nuevo.",
+      "notFound": "La alerta ya no existe.",
+      "conflict": "La alerta ya cambio de estado. Actualiza la lista.",
+      "invalid": "Revisa el motivo y los dias (1 a 30).",
+      "unknown": "No se pudo completar la operacion."
+    }
   }
 }

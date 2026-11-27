@@ -36,6 +36,9 @@ const iotDashboard = () =>
 
 const deviceForm = () => import("./devices/presentation/views/device-form.vue");
 
+const alertsView = () =>
+    import("./notifications/presentation/views/alerts-view.vue");
+
 const subscriptionPlans = () =>
     import("./subscriptions/presentation/views/subscription-plans.vue");
 
@@ -64,6 +67,16 @@ const routes = [
         meta: {
             title: "Solicitudes de veterinarios",
             titleKey: "requests.title",
+            roles: ["rancher"],
+        },
+    },
+    {
+        path: "/alerts",
+        name: "alerts",
+        component: alertsView,
+        meta: {
+            title: "Alertas",
+            titleKey: "alerts.title",
             roles: ["rancher"],
         },
     },

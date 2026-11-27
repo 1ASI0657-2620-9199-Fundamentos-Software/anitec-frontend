@@ -19,7 +19,8 @@
     "clients": "Clients",
     "patients": "Patients",
     "requests": "Invitations",
-    "about": "About"
+    "about": "About",
+    "alerts": "Alerts"
   },
   "home": {
     "title": "Operations dashboard",
@@ -427,5 +428,52 @@
     "title": "Page Not Found",
     "content": "The path {unavailable-route} is not available.",
     "go-home": "Go Home"
+  },
+  "alerts": {
+    "chip": "Due dates",
+    "title": "Alerts",
+    "subtitle": "Health follow-ups and activities whose date arrived and nobody confirmed. An overdue alert stays here until you confirm it, postpone it with a reason or close it.",
+    "filter": {
+      "Pending": "Pending",
+      "Snoozed": "Postponed",
+      "Confirmed": "Confirmed",
+      "Closed": "Closed",
+      "all": "All"
+    },
+    "status": {
+      "Pending": "Pending",
+      "Snoozed": "Postponed",
+      "Confirmed": "Confirmed",
+      "Closed": "Closed"
+    },
+    "source": {
+      "HealthEvent": "Health follow-up",
+      "FarmActivity": "Activity"
+    },
+    "overdue": "Overdue",
+    "dueOn": "Due on {date}",
+    "animal": "Animal #{id}",
+    "reason": "Reason: {reason}",
+    "resolvedOn": "Handled on {date}",
+    "emailSent": "Notice sent by e-mail",
+    "confirm": "Confirm",
+    "snooze": "Postpone",
+    "close": "Close",
+    "cancel": "Cancel",
+    "snoozeTitle": "Postpone alert",
+    "snoozeReason": "Reason (required)",
+    "snoozeDays": "Days (1 to 30)",
+    "closeTitle": "Close alert",
+    "closeHint": "Closes the alert without confirming the attention, for example when the animal left the herd.",
+    "closeReason": "Reason (optional)",
+    "empty": "There are no alerts in this list.",
+    "pendingCount": "{count} pending alerts",
+    "errors": {
+      "network": "Could not reach the server. Try again.",
+      "notFound": "The alert no longer exists.",
+      "conflict": "The alert changed state. Refresh the list.",
+      "invalid": "Check the reason and the days (1 to 30).",
+      "unknown": "The operation could not be completed."
+    }
   }
 }
