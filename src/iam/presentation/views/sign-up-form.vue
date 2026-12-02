@@ -19,6 +19,7 @@ const showConfirmPassword = ref(false);
 const form = reactive({
   fullName: "",
   username: "",
+  email: "",
   password: "",
   confirmPassword: "",
   role: "Rancher",
@@ -41,6 +42,7 @@ const performSignUp = async () => {
     {
       fullName: form.fullName,
       username: form.username,
+      email: form.email,
       password: form.password,
       role: form.role,
     },
@@ -96,6 +98,16 @@ const performSignUp = async () => {
             autocomplete="username"
             required
           />
+        </label>
+        <label>
+          {{ t("iam.email") }}
+          <pv-input-text
+            v-model="form.email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+          />
+          <small>{{ t("iam.emailHint") }}</small>
         </label>
         <label>
           {{ t("iam.password") }}
