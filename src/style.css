@@ -894,6 +894,26 @@ p {
   color: var(--ink);
 }
 
+/* Calendar button next to the date fields. */
+.date-field .p-datepicker-dropdown {
+  width: 46px;
+  border-color: var(--line);
+  border-radius: 0 8px 8px 0;
+  background: var(--green);
+  color: var(--white);
+}
+
+.date-field .p-datepicker-dropdown:enabled:hover {
+  border-color: var(--green-dark);
+  background: var(--green-dark);
+  color: var(--white);
+}
+
+.friendly-form .date-field .p-datepicker-input {
+  width: 1%;
+  border-radius: 8px 0 0 8px;
+}
+
 .friendly-form .p-inputtext::placeholder,
 .friendly-form .p-textarea::placeholder {
   color: var(--muted);
