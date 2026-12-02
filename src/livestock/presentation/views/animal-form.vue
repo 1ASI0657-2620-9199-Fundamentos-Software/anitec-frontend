@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
+import DateField from "../../../shared/presentation/components/date-field.vue";
 import { Animal } from "../../domain/model/animal.entity.js";
 import useLivestockStore from "../../application/livestock.store.js";
 import useIamStore from "../../../iam/application/iam.store.js";
@@ -334,7 +335,7 @@ const formErrorMessages = computed(() => {
       /></label>
       <label
         >{{ t("animals.birthDate")
-        }}<pv-input-text v-model="form.birthDate" type="date"
+        }}<DateField v-model="form.birthDate"
       /></label>
       <label
         >{{ t("animals.weight")
@@ -472,7 +473,7 @@ const formErrorMessages = computed(() => {
       /></label>
       <label
         >{{ t("animals.birthDate")
-        }}<pv-input-text v-model="bulkForm.birthDate" type="date"
+        }}<DateField v-model="bulkForm.birthDate"
       /></label>
       <label
         >{{ t("animals.weight")

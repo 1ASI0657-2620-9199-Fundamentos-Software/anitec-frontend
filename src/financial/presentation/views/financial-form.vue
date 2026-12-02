@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
+import DateField from "../../../shared/presentation/components/date-field.vue";
 import { FinancialRecord } from "../../domain/model/financial-record.entity.js";
 import useFinancialStore from "../../application/financial.store.js";
 import useIamStore from "../../../iam/application/iam.store.js";
@@ -124,7 +125,7 @@ const formTitle = computed(() => {
     /></label>
     <label
       >{{ t("finance.date")
-      }}<pv-input-text v-model="form.date" type="date" required
+      }}<DateField v-model="form.date" required
     /></label>
     <label class="full"
       >{{ t("finance.description")

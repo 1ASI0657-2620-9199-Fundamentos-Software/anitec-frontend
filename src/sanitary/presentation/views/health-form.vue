@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
+import DateField from "../../../shared/presentation/components/date-field.vue";
 import { HealthEvent } from "../../domain/model/health-event.entity.js";
 import useSanitaryStore from "../../application/sanitary.store.js";
 import useLivestockStore from "../../../livestock/application/livestock.store.js";
@@ -143,11 +144,11 @@ const formTitle = computed(() => {
     /></label>
     <label
       >{{ t("health.date")
-      }}<pv-input-text v-model="form.date" type="date" required
+      }}<DateField v-model="form.date" required
     /></label>
     <label
       >{{ t("health.nextDueDate")
-      }}<pv-input-text v-model="form.nextDueDate" type="date"
+      }}<DateField v-model="form.nextDueDate"
     /></label>
     <label
       >{{ t("health.veterinarian")
