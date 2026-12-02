@@ -19,7 +19,9 @@
     "clients": "Clientes",
     "patients": "Pacientes",
     "requests": "Invitaciones",
-    "about": "Acerca de"
+    "about": "Acerca de",
+    "alerts": "Alertas",
+    "audit": "Auditoria"
   },
   "home": {
     "title": "Panel operativo",
@@ -92,6 +94,8 @@
       "signUp": "Crear cuenta",
       "signUpSubtitle": "Registra una cuenta para usar AniTec como ganadero o veterinario.",
       "fullName": "Nombre completo",
+      "email": "Correo (opcional)",
+      "emailHint": "Solo se usa para avisarte de vencimientos.",
       "username": "Usuario",
       "password": "Contrasena",
       "confirmPassword": "Confirmar contrasena",
@@ -115,6 +119,8 @@
     "editTitle": "Editar animal",
     "newTitle": "Registrar animal",
     "formSubtitle": "Completa la ficha basica para identificar al animal dentro de su finca o hato.",
+    "planLimit": "Tu plan {plan} permite hasta {max} animales y ya tienes {current}. Para registrar mas, elige un plan mayor.",
+    "upgradePlan": "Ver planes",
     "tag": "Codigo",
     "name": "Nombre",
     "species": "Animal",
@@ -427,5 +433,100 @@
     "title": "Pagina no encontrada",
     "content": "La ruta {unavailable-route} no esta disponible.",
     "go-home": "Ir al inicio"
+  },
+  "alerts": {
+    "chip": "Vencimientos",
+    "title": "Alertas",
+    "subtitle": "Seguimientos sanitarios y actividades cuya fecha llego y nadie confirmo. Una alerta vencida sigue aqui hasta que la confirmes, la pospongas con un motivo o la cierres.",
+    "filter": {
+      "Pending": "Pendientes",
+      "Snoozed": "Pospuestas",
+      "Confirmed": "Confirmadas",
+      "Closed": "Cerradas",
+      "all": "Todas"
+    },
+    "status": {
+      "Pending": "Pendiente",
+      "Snoozed": "Pospuesta",
+      "Confirmed": "Confirmada",
+      "Closed": "Cerrada"
+    },
+    "source": {
+      "HealthEvent": "Seguimiento sanitario",
+      "FarmActivity": "Actividad"
+    },
+    "overdue": "Vencida",
+    "dueOn": "Vence el {date}",
+    "animal": "Animal #{id}",
+    "reason": "Motivo: {reason}",
+    "resolvedOn": "Atendida el {date}",
+    "emailSent": "Aviso enviado por correo",
+    "confirm": "Confirmar",
+    "snooze": "Posponer",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "snoozeTitle": "Posponer alerta",
+    "snoozeReason": "Motivo (obligatorio)",
+    "snoozeDays": "Dias (1 a 30)",
+    "closeTitle": "Cerrar alerta",
+    "closeHint": "Cierra la alerta sin confirmar la atencion, por ejemplo si el animal ya no esta en el hato.",
+    "closeReason": "Motivo (opcional)",
+    "empty": "No hay alertas en esta lista.",
+    "pendingCount": "{count} alertas pendientes",
+    "errors": {
+      "network": "No se pudo conectar con el servidor. Intenta de nuevo.",
+      "notFound": "La alerta ya no existe.",
+      "conflict": "La alerta ya cambio de estado. Actualiza la lista.",
+      "invalid": "Revisa el motivo y los dias (1 a 30).",
+      "unknown": "No se pudo completar la operacion."
+    }
+  },
+  "audit": {
+    "chip": "Trazabilidad",
+    "title": "Auditoria",
+    "subtitle": "Quien creo, modifico o elimino informacion sensible de tus fincas, animales, sanidad, finanzas y dispositivos. El registro es de solo lectura: nadie puede cambiarlo ni borrarlo.",
+    "filterAction": "Operacion",
+    "allActions": "Todas las operaciones",
+    "when": "Fecha",
+    "who": "Quien",
+    "what": "Operacion",
+    "resource": "Recurso",
+    "result": "Resultado",
+    "requestId": "Id de solicitud",
+    "empty": "Todavia no hay operaciones registradas.",
+    "actions": {
+      "RequestVeterinarianAccess": "Un veterinario pidio acceso",
+      "ApproveVeterinarianAccess": "Acceso de veterinario aprobado",
+      "RejectVeterinarianAccess": "Acceso de veterinario rechazado o revocado",
+      "RemoveVeterinarianClient": "Un veterinario quito a un cliente",
+      "DeleteHerd": "Finca eliminada",
+      "DeleteAnimal": "Animal eliminado",
+      "DeleteAnimals": "Varios animales eliminados",
+      "CreateHealthEvent": "Evento sanitario registrado",
+      "UpdateHealthEvent": "Evento sanitario modificado",
+      "DeleteHealthEvent": "Evento sanitario eliminado",
+      "DeleteFinancialRecord": "Movimiento financiero eliminado",
+      "DeleteDevice": "Dispositivo eliminado",
+      "IssueDeviceApiKey": "Clave de dispositivo emitida"
+    },
+    "entities": {
+      "VeterinarianClient": "Relacion con veterinario",
+      "Herd": "Finca",
+      "Animal": "Animal",
+      "HealthEvent": "Evento sanitario",
+      "FinancialRecord": "Movimiento financiero",
+      "Device": "Dispositivo"
+    },
+    "roles": {
+      "Rancher": "Ganadero",
+      "Veterinarian": "Veterinario"
+    },
+    "results": {
+      "Success": "Correcto"
+    },
+    "errors": {
+      "network": "No se pudo conectar con el servidor. Intenta de nuevo.",
+      "unknown": "No se pudo cargar la auditoria."
+    }
   }
 }

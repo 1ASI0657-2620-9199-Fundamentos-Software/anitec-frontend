@@ -5,6 +5,7 @@ import { useI18n } from "vue-i18n";
 import LanguageSwitcher from "./language-switcher.vue";
 import AuthenticationSection from "../../../iam/presentation/components/authentication-section.vue";
 import useIamStore from "../../../iam/application/iam.store.js";
+import useAlertsStore from "../../../notifications/application/alerts.store.js";
 
 const { t } = useI18n();
 
@@ -14,12 +15,34 @@ const drawer = ref(false);
 
 const iamStore = useIamStore();
 
-const invitationsPath = "/rancher/veterinarian-requests";
+const alertsStore = useAlertsStore();
 
-/** Keeps the invitation counter of the rancher menu up to date. */
+const invitationsPath = "/rancher/veterinarian-requests";
+const alertsPath = "/alerts";
+
+/** Keeps the counters of the rancher menu (invitations and alerts) up to date. */
 const refreshInvitations = () => {
-  if (iamStore.currentRole === "rancher") iamStore.fetchRancherRequests();
+  if (iamStore.currentRole !== "rancher") return;
+
+  iamStore.fetchRancherRequests();
+  alertsStore.fetchAlerts();
 };
+
+/**
+ * Number that the menu shows next to an option, or 0 when it shows none.
+ * @param {{to: string}} item Menu option.
+ * @returns {number}
+ */
+const badgeFor = (item) => {
+  if (item.to === invitationsPath) return iamStore.pendingInvitations.length;
+  if (item.to === alertsPath) return alertsStore.pendingCount;
+  return 0;
+};
+
+const badgeLabel = (item) =>
+  item.to === alertsPath
+    ? t("alerts.pendingCount", { count: badgeFor(item) })
+    : t("requests.pendingCount", { count: badgeFor(item) });
 
 onMounted(refreshInvitations);
 watch(() => route.path, refreshInvitations);
@@ -35,6 +58,8 @@ const rancherItems = [
     to: "/rancher/veterinarian-requests",
     icon: "pi pi-user-plus",
   },
+  { label: "option.alerts", to: "/alerts", icon: "pi pi-bell" },
+  { label: "option.audit", to: "/audit", icon: "pi pi-history" },
   { label: "option.herds", to: "/livestock/herds", icon: "pi pi-map-marker" },
   { label: "option.corrals", to: "/livestock/corrals", icon: "pi pi-stop" },
   { label: "option.animals", to: "/livestock/animals", icon: "pi pi-id-card" },
@@ -159,10 +184,10 @@ const shellClass = computed(() => {
           <i :class="item.icon"></i>
           <span>{{ t(item.label) }}</span>
           <span
-            v-if="item.to === invitationsPath && iamStore.pendingInvitations.length"
+            v-if="badgeFor(item)"
             class="nav-badge"
-            :aria-label="t('requests.pendingCount', { count: iamStore.pendingInvitations.length })"
-            >{{ iamStore.pendingInvitations.length }}</span
+            :aria-label="badgeLabel(item)"
+            >{{ badgeFor(item) }}</span
           >
         </router-link>
       </nav>
@@ -204,10 +229,10 @@ const shellClass = computed(() => {
           <i :class="item.icon"></i>
           <span>{{ t(item.label) }}</span>
           <span
-            v-if="item.to === invitationsPath && iamStore.pendingInvitations.length"
+            v-if="badgeFor(item)"
             class="nav-badge"
-            :aria-label="t('requests.pendingCount', { count: iamStore.pendingInvitations.length })"
-            >{{ iamStore.pendingInvitations.length }}</span
+            :aria-label="badgeLabel(item)"
+            >{{ badgeFor(item) }}</span
           >
         </router-link>
       </nav>
