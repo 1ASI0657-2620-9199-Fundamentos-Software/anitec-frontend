@@ -342,12 +342,15 @@ const useIamStore = defineStore("iam", () => {
             const fullName = resource.fullName ? resource.fullName.trim() : "";
             const username = resource.username ? resource.username.trim() : "";
             const role = resource.role || "Rancher";
+            // Optional: only used to send the notices about due dates.
+            const email = resource.email ? resource.email.trim() : "";
 
             await api.signUp({
                 fullName,
                 username,
                 password: resource.password,
                 role,
+                ...(email ? { email } : {}),
             });
 
             await fetchUsers();

@@ -94,6 +94,8 @@
       "signUp": "Create account",
       "signUpSubtitle": "Register an account to use AniTec as a rancher or veterinarian.",
       "fullName": "Full name",
+      "email": "E-mail (optional)",
+      "emailHint": "Only used to notify you about due dates.",
       "username": "Username",
       "password": "Password",
       "confirmPassword": "Confirm password",
