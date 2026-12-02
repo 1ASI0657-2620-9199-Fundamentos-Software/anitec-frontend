@@ -23,14 +23,18 @@ const actions = [
   "IssueDeviceApiKey",
 ];
 
-const selectedAction = ref(null);
+// PrimeVue shows an empty field for a null value, so "all operations" has its own value.
+const ALL = "all";
+
+const selectedAction = ref(ALL);
 
 const actionOptions = computed(() => [
-  { label: t("audit.allActions"), value: null },
+  { label: t("audit.allActions"), value: ALL },
   ...actions.map((action) => ({ label: t(`audit.actions.${action}`), value: action })),
 ]);
 
-const load = () => store.fetchEntries({ action: selectedAction.value });
+const load = () =>
+  store.fetchEntries({ action: selectedAction.value === ALL ? null : selectedAction.value });
 
 onMounted(load);
 watch(selectedAction, load);
