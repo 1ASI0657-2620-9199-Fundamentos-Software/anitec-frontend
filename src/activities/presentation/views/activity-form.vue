@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
+import DateField from "../../../shared/presentation/components/date-field.vue";
 import { FarmActivity } from "../../domain/model/farm-activity.entity.js";
 import useActivitiesStore from "../../application/activities.store.js";
 import useIamStore from "../../../iam/application/iam.store.js";
@@ -124,7 +125,7 @@ const formTitle = computed(() => {
     /></label>
     <label
       >{{ t("activities.date")
-      }}<pv-input-text v-model="form.date" type="date" required
+      }}<DateField v-model="form.date" required
     /></label>
     <label
       >{{ t("activities.priority")
